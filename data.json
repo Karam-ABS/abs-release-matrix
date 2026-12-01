@@ -1,93 +1,95 @@
 {
-  "organization": "ABSTESTJO",
-  "project": "ABS",
-  "generated": "2026-09-19T18:53:17Z",
-  "updated": "2026-09-14T09:14:00Z",
+  "organization": "ADVBUSSOL",
+  "project": "ABS-Central",
+  "generated": "2026-12-01T07:24:24Z",
+  "updated": "",
   "customers": [
     {
-      "id": "Arabco",
-      "displayName": "Arabco"
+      "id": "ABSDev",
+      "displayName": "ABS Dev Server"
     },
     {
-      "id": "Ayla",
-      "displayName": "Ayla"
+      "id": "AlMajal",
+      "displayName": "Al Majal Business Park"
     },
     {
-      "id": "Injaz",
-      "displayName": "Injaz"
+      "id": "Estarta",
+      "displayName": "Estarta Solutions"
+    },
+    {
+      "id": "JRF",
+      "displayName": "Jordan River Foundation"
+    },
+    {
+      "id": "TGS",
+      "displayName": "Technical Gas Pipeline Operation Services"
+    },
+    {
+      "id": "Waffir",
+      "displayName": "Waffir Hypermarket"
+    },
+    {
+      "id": "Waseela",
+      "displayName": "Waseela"
     }
   ],
   "projects": [
     {
-      "id": "sukkar",
-      "displayName": "Sukkar",
-      "newest": "1.0.842"
+      "id": "approval-portal-frontend",
+      "displayName": "Approval Portal - Frontend",
+      "newest": null
     },
     {
-      "id": "approval-portal",
-      "displayName": "Approval Portal",
-      "newest": "2.3.851"
-    },
-    {
-      "id": "laithobaidi",
-      "displayName": "Laith Obaidi",
-      "newest": "4.1.806"
+      "id": "approval-portal-backend",
+      "displayName": "Approval Portal - Backend",
+      "newest": null
     }
   ],
   "grid": {
-    "sukkar": {
-      "Ayla": {
-        "version": "1.0.842",
-        "previous": "1.0.799",
-        "deployedOn": "2026-09-14T09:14:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+    "approval-portal-frontend": {
+      "ABSDev": {
+        "version": null
       },
-      "Injaz": {
-        "version": "1.0.842",
-        "previous": "1.0.799",
-        "deployedOn": "2026-09-14T08:51:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "Waffir": {
+        "version": null
       },
-      "Arabco": {
-        "version": "1.0.799",
-        "previous": "1.0.760",
-        "deployedOn": "2026-08-20T11:02:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "JRF": {
+        "version": null
+      },
+      "TGS": {
+        "version": null
+      },
+      "AlMajal": {
+        "version": null
+      },
+      "Estarta": {
+        "version": null
+      },
+      "Waseela": {
+        "version": null
       }
     },
-    "approval-portal": {
-      "Ayla": {
-        "version": "2.3.851",
-        "previous": "2.3.804",
-        "deployedOn": "2026-09-11T14:20:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+    "approval-portal-backend": {
+      "ABSDev": {
+        "version": null
       },
-      "Arabco": {
-        "version": "2.3.851",
-        "previous": "2.3.804",
-        "deployedOn": "2026-09-11T14:44:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
-      }
-    },
-    "laithobaidi": {
-      "Injaz": {
-        "version": "4.1.806",
-        "previous": null,
-        "deployedOn": "2026-09-09T10:05:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "Waffir": {
+        "version": null
       },
-      "Arabco": {
-        "version": "4.1.806",
-        "previous": null,
-        "deployedOn": "2026-09-09T10:31:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "JRF": {
+        "version": null
+      },
+      "TGS": {
+        "version": null
+      },
+      "AlMajal": {
+        "version": null
+      },
+      "Estarta": {
+        "version": null
+      },
+      "Waseela": {
+        "version": null
       }
     }
   }
