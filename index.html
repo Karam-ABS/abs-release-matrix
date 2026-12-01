@@ -276,7 +276,7 @@ footer{margin-top:26px;color:var(--faint);font-size:12px;display:flex;flex-wrap:
     <label for="pat">Personal access token</label>
     <input type="password" id="pat" placeholder="Paste your PAT" autocomplete="off">
     <div class="scopes">
-      Create one at <b>dev.azure.com/ABSTESTJO/_usersSettings/tokens</b> with just
+      Create one at <b><span id="patOrgHint">dev.azure.com</span>/_usersSettings/tokens</b> with just
       <b>Code (Read)</b> and <b>Packaging (Read)</b>. Read-only is enough.
     </div>
     <button class="mbtn" id="connectBtn">Connect</button>
@@ -288,95 +288,97 @@ footer{margin-top:26px;color:var(--faint);font-size:12px;display:flex;flex-wrap:
 
 <script>
 const BAKED = {
-  "organization": "ABSTESTJO",
-  "project": "ABS",
-  "generated": "2026-09-19T18:53:17Z",
-  "updated": "2026-09-14T09:14:00Z",
+  "organization": "ADVBUSSOL",
+  "project": "ABS-Central",
+  "generated": "2026-12-01T07:24:24Z",
+  "updated": "",
   "customers": [
     {
-      "id": "Arabco",
-      "displayName": "Arabco"
+      "id": "ABSDev",
+      "displayName": "ABS Dev Server"
     },
     {
-      "id": "Ayla",
-      "displayName": "Ayla"
+      "id": "AlMajal",
+      "displayName": "Al Majal Business Park"
     },
     {
-      "id": "Injaz",
-      "displayName": "Injaz"
+      "id": "Estarta",
+      "displayName": "Estarta Solutions"
+    },
+    {
+      "id": "JRF",
+      "displayName": "Jordan River Foundation"
+    },
+    {
+      "id": "TGS",
+      "displayName": "Technical Gas Pipeline Operation Services"
+    },
+    {
+      "id": "Waffir",
+      "displayName": "Waffir Hypermarket"
+    },
+    {
+      "id": "Waseela",
+      "displayName": "Waseela"
     }
   ],
   "projects": [
     {
-      "id": "sukkar",
-      "displayName": "Sukkar",
-      "newest": "1.0.842"
+      "id": "approval-portal-frontend",
+      "displayName": "Approval Portal - Frontend",
+      "newest": null
     },
     {
-      "id": "approval-portal",
-      "displayName": "Approval Portal",
-      "newest": "2.3.851"
-    },
-    {
-      "id": "laithobaidi",
-      "displayName": "Laith Obaidi",
-      "newest": "4.1.806"
+      "id": "approval-portal-backend",
+      "displayName": "Approval Portal - Backend",
+      "newest": null
     }
   ],
   "grid": {
-    "sukkar": {
-      "Ayla": {
-        "version": "1.0.842",
-        "previous": "1.0.799",
-        "deployedOn": "2026-09-14T09:14:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+    "approval-portal-frontend": {
+      "ABSDev": {
+        "version": null
       },
-      "Injaz": {
-        "version": "1.0.842",
-        "previous": "1.0.799",
-        "deployedOn": "2026-09-14T08:51:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "Waffir": {
+        "version": null
       },
-      "Arabco": {
-        "version": "1.0.799",
-        "previous": "1.0.760",
-        "deployedOn": "2026-08-20T11:02:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "JRF": {
+        "version": null
+      },
+      "TGS": {
+        "version": null
+      },
+      "AlMajal": {
+        "version": null
+      },
+      "Estarta": {
+        "version": null
+      },
+      "Waseela": {
+        "version": null
       }
     },
-    "approval-portal": {
-      "Ayla": {
-        "version": "2.3.851",
-        "previous": "2.3.804",
-        "deployedOn": "2026-09-11T14:20:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+    "approval-portal-backend": {
+      "ABSDev": {
+        "version": null
       },
-      "Arabco": {
-        "version": "2.3.851",
-        "previous": "2.3.804",
-        "deployedOn": "2026-09-11T14:44:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
-      }
-    },
-    "laithobaidi": {
-      "Injaz": {
-        "version": "4.1.806",
-        "previous": null,
-        "deployedOn": "2026-09-09T10:05:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "Waffir": {
+        "version": null
       },
-      "Arabco": {
-        "version": "4.1.806",
-        "previous": null,
-        "deployedOn": "2026-09-09T10:31:00Z",
-        "deployedBy": "seed",
-        "runUrl": null
+      "JRF": {
+        "version": null
+      },
+      "TGS": {
+        "version": null
+      },
+      "AlMajal": {
+        "version": null
+      },
+      "Estarta": {
+        "version": null
+      },
+      "Waseela": {
+        "version": null
       }
     }
   }
@@ -590,8 +592,13 @@ addEventListener('resize', () => moveInk(buttons.find(b => b.getAttribute('aria-
 // With no token the page still renders the snapshot the pipeline published,
 // which is what makes it safe to hand to anyone.
 // ===========================================================================
-const CFG = { org: 'ABSTESTJO', project: 'ABS', repo: 'ABS-Release', feed: 'ABS-Releases' };
-const PAT_KEY = 'abs_release_pat';
+const CFG = { org: 'ADVBUSSOL', project: 'ABS-Central', repo: 'Release Process Testing', feed: 'ABS-Central-Releases' };
+// The token is created in the SAME organisation this page reads from, so
+// spell that out rather than leaving a generic URL people have to translate.
+(function () {
+  var el = document.getElementById('patOrgHint');
+  if (el) { el.textContent = 'dev.azure.com/' + CFG.org; }
+})();const PAT_KEY = 'abs_release_pat';
 
 class AuthError extends Error {}
 
@@ -704,12 +711,34 @@ function setStatus(text, live){
   $$('status').classList.toggle('stale', !live);
 }
 
+// data.json sits next to this page and is refreshed by the release pipeline
+// after every deployment. Viewers without a token read that, so the page is
+// current for them too -- it just lags by however long the pipeline takes,
+// rather than being frozen at whenever the HTML was generated.
+//
+// Cache-busted: GitHub Pages serves with a long max-age, so without this a
+// browser would happily show yesterday's copy all day.
+async function fetchSnapshot(){
+  const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('snapshot ' + r.status);
+  return await r.json();
+}
+
 async function refresh(interactivePat){
   const pat = interactivePat || readPat();
 
   if (!pat) {
-    render(BAKED); previous = BAKED;
-    setStatus('Published snapshot \u00b7 click to connect', false);
+    try {
+      const snap = await fetchSnapshot();
+      diff(snap); render(snap); previous = snap;
+      const when = snap.generated ? new Date(snap.generated).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
+      setStatus('Published snapshot' + (when ? ' \u00b7 ' + when : '') + ' \u00b7 click to connect', false);
+    } catch (e) {
+      // No data.json beside the page (opened straight from disk, say). The
+      // copy baked into this file is still better than a blank grid.
+      if (previous === null) { render(BAKED); previous = BAKED; }
+      setStatus('Published snapshot \u00b7 click to connect', false);
+    }
     return;
   }
 
@@ -751,7 +780,9 @@ previous = BAKED;
 requestAnimationFrame(() => moveInk(buttons[0]));
 if (readPat()) { refresh(); }
 else { setStatus('Published snapshot \u00b7 click to connect', false); openModal(); }
-setInterval(() => { if (readPat()) refresh(); }, 60000);
+// Always tick. With a token this re-reads Azure DevOps; without one it
+// re-reads data.json. Either way an open page follows a deployment on its own.
+setInterval(refresh, 60000);
 </script>
 </body>
 </html>
